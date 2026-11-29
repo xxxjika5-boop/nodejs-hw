@@ -16,24 +16,24 @@ import {
 const router = Router();
 
 router.post(
-  '/register',
+  '/auth/register',
   celebrate(registerUserSchema),
   registerUser,
 );
 
 router.post(
-  '/login',
+  '/auth/login',
   celebrate(loginUserSchema),
   loginUser,
 );
 
 router.post(
-  '/refresh',
+  '/auth/refresh',
   refreshUserSession,
 );
 
 router.post(
-  '/logout',
+  '/auth/logout',
   logoutUser,
 );
 
