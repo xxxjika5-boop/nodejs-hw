@@ -1,6 +1,8 @@
 import { Router } from 'express';
 import { celebrate } from 'celebrate';
 
+import { authenticate } from '../middleware/authenticate.js';
+
 import {
   getAllNotes,
   getNoteById,
@@ -18,32 +20,34 @@ import {
 
 const router = Router();
 
+router.use(authenticate);
+
 router.get(
-  '/notes',
+  '/',
   celebrate(getAllNotesSchema),
   getAllNotes,
 );
 
 router.get(
-  '/notes/:noteId',
+  '/:noteId',
   celebrate(noteIdSchema),
   getNoteById,
 );
 
 router.post(
-  '/notes',
+  '/',
   celebrate(createNoteSchema),
   createNote,
 );
 
 router.patch(
-  '/notes/:noteId',
+  '/:noteId',
   celebrate(updateNoteSchema),
   updateNote,
 );
 
 router.delete(
-  '/notes/:noteId',
+  '/:noteId',
   celebrate(noteIdSchema),
   deleteNote,
 );
