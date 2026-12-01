@@ -13,7 +13,7 @@ import fs from 'node:fs/promises';
 import path from 'node:path';
 import handlebars from 'handlebars';
 
-import { sendMail } from '../utils/sendMail.js';
+import { sendEmail } from '../utils/sendMail.js';
 
 export const registerUser = async (
   req,
@@ -228,7 +228,7 @@ export const requestResetEmail = async (
   });
 
 try {
-  await sendMail({
+  await sendEmail({
     to: user.email,
     subject: 'Password reset',
     html,

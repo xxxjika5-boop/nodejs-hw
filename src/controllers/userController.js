@@ -29,6 +29,9 @@ export const updateUserAvatar =
         avatar:
           result.secure_url,
       },
+        {
+        returnDocument: 'after',
+        },
     );
 
     res.status(200).json({

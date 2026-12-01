@@ -19,14 +19,10 @@ const transporter =
     },
   });
 
-export const sendMail = async (
+export const sendEmail = async (
   options,
 ) => {
   return await transporter.sendMail(
-    {
-      from:
-        process.env.SMTP_FROM,
-      ...options,
-    },
+    options,
   );
 };
