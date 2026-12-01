@@ -1,12 +1,14 @@
+import './env.js';
 import dns from 'node:dns';
 import { errors } from 'celebrate';
 import cookieParser from 'cookie-parser';
+import userRouter
+  from './routes/userRoutes.js';
 
 dns.setServers(['8.8.8.8', '8.8.4.4']);
 
 import express from 'express';
 import cors from 'cors';
-import dotenv from 'dotenv';
 import authRouter from './routes/authRoutes.js';
 
 
@@ -17,11 +19,11 @@ import { errorHandler } from './middleware/errorHandler.js';
 
 import notesRouter from './routes/notesRoutes.js';
 
-dotenv.config();
 
 const app = express();
 
 const PORT = process.env.PORT || 3000;
+
 
 app.use(logger);
 app.use(cors());
@@ -30,6 +32,7 @@ app.use(cookieParser());
 
 app.use(notesRouter);
 app.use(authRouter);
+app.use(userRouter);
 
 app.use(notFoundHandler);
 app.use(errors());

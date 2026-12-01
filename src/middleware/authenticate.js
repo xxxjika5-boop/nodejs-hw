@@ -9,11 +9,10 @@ export const authenticate = async (
   next,
 ) => {
 
-
-const {
-  accessToken,
-  sessionId,
-} = req.cookies;
+  const {
+    accessToken,
+    sessionId,
+  } = req.cookies;
 
 if (!accessToken || !sessionId) {
   throw createHttpError(
